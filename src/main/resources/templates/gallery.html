@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Gallery</title>
+</head>
+<body>
+
+<h2>All Images</h2>
+<div>
+    <!-- Loop through all images from the model -->
+    <th:block th:each="img : ${images}">
+        <img th:src="@{/file/view/{id}(id=${img.id})}" style="width:200px; margin:10px;" />
+    </th:block>
+
+
+</div>
+</body>
+</html>
+
+
+<!--<!DOCTYPE html>-->
+<!--<html lang="en">-->
+<!--<head>-->
+<!--    <meta charset="UTF-8">-->
+<!--    <title>All Images</title>-->
+<!--</head>-->
+<!--<body>-->
+
+<!--<h2>All Images</h2>-->
+<!--<div id="images"></div>-->
+
+<!--ChatGPT said:-->
+
+<!--&lt;!&ndash;The way you’re requesting data here is called an AJAX request (Asynchronous JavaScript and XML) &ndash;&gt;-->
+<!--&lt;!&ndash;— although nowadays it’s usually JSON instead of XML.&ndash;&gt;-->
+<!--<script>-->
+<!--    // Fetch all images from backend-->
+<!--    fetch('/file/all')-->
+<!--        .then(res => res.json())-->
+<!--        .then(images => {-->
+<!--            const container = document.getElementById('images');-->
+<!--            images.forEach(img => {-->
+<!--                const imageElement = document.createElement('img');-->
+<!--                imageElement.src = '/file/view/' + img.id;-->
+<!--                imageElement.style.width = '200px';-->
+<!--                imageElement.style.margin = '10px';-->
+<!--                container.appendChild(imageElement);-->
+<!--            });-->
+<!--        })-->
+<!--        .catch(err => console.error("Error fetching images: ", err));-->
+<!--</script>-->
+
+<!--4️⃣ React / Frontend Framework-->
+<!--useEffect(() => {-->
+<!--fetch("/file/all")-->
+<!--.then(res => res.json())-->
+<!--.then(images => setImages(images));-->
+<!--}, []);-->
+
+<!--return (-->
+<!--<div>-->
+<!--    {images.map(img => (-->
+<!--    <img key={img.id} src={`/file/view/${img.id}`} style={{ width: 200, margin: 10 }} />-->
+<!--    ))}-->
+<!--</div>-->
+<!--);-->
+
+
+</body>
+</html>

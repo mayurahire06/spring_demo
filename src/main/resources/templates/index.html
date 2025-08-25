@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Image Upload</title>
+</head>
+<body>
+
+<h2>Upload an Image</h2>
+<!-- File Upload Form -->
+<form action="/file/upload" method="post" enctype="multipart/form-data">
+    Upload image: <input type="file" name="image" /><br/><br/>
+    <input type="submit" value="Upload" />
+</form>
+
+<hr />
+<a th:href="@{/file/gallery}">Go to Gallery</a>
+
+<!--<hr/>-->
+
+<!--<h2>All Images</h2>-->
+<!--<div id="images"></div>-->
+
+<!--<script>-->
+<!--    Fetch all images from backend-->
+<!--    fetch('/file/all')-->
+<!--    .then(res => res.json()) // return parsed JSON-->
+<!--    .then(images => {-->
+<!--        console.log("Fetched images: ", images); // log actual array-->
+
+<!--        const container = document.getElementById('images');-->
+<!--        images.forEach(img => {-->
+<!--            const imageElement = document.createElement('img');-->
+<!--            imageElement.src = '/file/view/' + img.id;-->
+<!--            imageElement.style.width = '200px';-->
+<!--            imageElement.style.margin = '10px';-->
+<!--            container.appendChild(imageElement);-->
+<!--        });-->
+<!--    })-->
+<!--    .catch(err => console.error("Error fetching images: ", err));-->
+
+<!--</script>-->
+
+</body>
+</html>
