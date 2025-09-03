@@ -46,18 +46,25 @@ public class FileController {
     // -------------------
     // Upload image (REST)
     // -------------------
+    // Updated to support multiple uploads:
+    // - Changed parameter from single MultipartFile to MultipartFile[]
+    // - Loop through files and save each one
     @PostMapping("/upload")
-    public String fileUpload(@RequestParam("image") MultipartFile image) {
+    public String fileUpload(@RequestParam("image") MultipartFile[] images) {
         try {
-            String fileName = fileService.uploadImage(path, image);
-            System.out.println("fileName => " + fileName);
+            if (images != null) {
+                for (MultipartFile image : images) {
+                    if (image != null && !image.isEmpty()) {
+                        String fileName = fileService.uploadImage(path, image);
+                        System.out.println("fileName => " + fileName);
+                    }
+                }
+            }
         } catch (Exception e) {
             e.printStackTrace();
-            // Optionally, you can add an error attribute to redirect
             return "redirect:/file/gallery?error=true";
         }
 
-        // Redirect to gallery page
         return "redirect:/file/gallery";
     }
 
@@ -103,4 +110,15 @@ public class FileController {
         return new ResponseEntity<>(images, HttpStatus.OK);
     }
 
+    // Delete specific image by id (removes file + DB record), then redirect to gallery
+    @PostMapping("/delete/{id}")
+    public String deleteImage(@PathVariable Long id) {
+        try {
+            fileService.deleteImage(id);
+        } catch (Exception e) {
+            e.printStackTrace();
+            return "redirect:/file/gallery?deleteError=true";
+        }
+        return "redirect:/file/gallery?deleted=true";
+    }
 }

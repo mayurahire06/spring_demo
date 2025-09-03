@@ -62,4 +62,21 @@ public class FileServiceImpl implements FileService{
         return is;
     }
 
+    @Override
+    public void deleteImage(Long id) {
+        Image image = imageRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Image not found"));
+
+        try {
+            File file = new File(image.getFilePath());
+            if (file.exists()) {
+                Files.delete(Paths.get(image.getFilePath()));
+            }
+        } catch (IOException e) {
+            // Still attempt to remove DB record even if disk delete fails
+            e.printStackTrace();
+        }
+
+        imageRepository.deleteById(id);
+    }
 }

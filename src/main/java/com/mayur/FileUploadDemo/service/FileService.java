@@ -9,4 +9,7 @@ public interface FileService {
 
     String uploadImage(String path, MultipartFile file);
     InputStream getResource(String path, String fileName) throws IOException;
+    
+    // Delete image file from disk and remove its DB record
+    void deleteImage(Long id);
 }

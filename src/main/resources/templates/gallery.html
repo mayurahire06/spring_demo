@@ -10,7 +10,12 @@
 <div>
     <!-- Loop through all images from the model -->
     <th:block th:each="img : ${images}">
-        <img th:src="@{/file/view/{id}(id=${img.id})}" style="width:200px; margin:10px;" />
+        <div style="display:inline-block; margin:10px; text-align:center;">
+            <img th:src="@{/file/view/{id}(id=${img.id})}" style="width:200px; display:block; margin-bottom:6px;" />
+            <form th:action="@{/file/delete/{id}(id=${img.id})}" method="post" style="margin:0;">
+                <button type="submit">Delete</button>
+            </form>
+        </div>
     </th:block>
 
 

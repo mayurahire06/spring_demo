@@ -8,9 +8,12 @@
 
 <h2>Upload an Image</h2>
 <!-- File Upload Form -->
+<!-- Updated label and kept name="image" with multiple to allow multi-select -->
 <form action="/file/upload" method="post" enctype="multipart/form-data">
-    Upload image: <input type="file" name="image" /><br/><br/>
+    Upload images: <input type="file" name="image" multiple /><br/><br/>
     <input type="submit" value="Upload" />
+    <p><small>You can select multiple files.</small></p>
+    
 </form>
 
 <hr />
